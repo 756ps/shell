@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Shellssss</title>
+
+
+    <style>
+
+
+        body {
+            margin: 0;
+            height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            background-color: #222;
+
+            font-family: Arial, sans-serif;
+        }
+
+        .game {
+            width: 500px;
+            height: 500px;
+
+            position: relative;
+
+            background-image: url("beachwindow.png");
+
+            background-size: 500px 500px;
+
+            background-repeat: no-repeat;
+        }
+
+
+        .shell {
+            position: absolute;
+
+            width: 150px;
+            height: auto;
+
+            cursor: pointer;
+        }
+        
+        #shell1 {
+    left: 15px;
+    top: 369px;
+    }
+
+    #shell2 {
+    left: 175px;
+    top: 369px;
+    }
+
+    #shell3 {
+    left: 335px;
+    top: 369px;
+    }
+
+
+        /* jumping animation */
+
+        @keyframes jump {
+
+            0% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-40px);
+            }
+
+            100% {
+                transform: translateY(0);
+            }
+
+        }
+
+
+        /* shell jump */
+
+        .jumping {
+            animation: jump 0.5s infinite;
+        }
+
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <div class="game">
+
+
+        <img src="shell1.png" id="shell1" class="shell">
+
+        <img src="shell2.png" id="shell2" class="shell">
+
+        <img src="shell3.png" id="shell3" class="shell">
+
+
+    </div>
+
+
+
+    <script>
+
+
+    const sound1 = new Audio("shell1.mp3");
+    const sound2 = new Audio("shell2.mp3");
+    const sound3 = new Audio("shell3.mp3");
+
+
+// shell finder
+
+    const shell1 = document.getElementById("shell1");
+    const shell2 = document.getElementById("shell2");
+    const shell3 = document.getElementById("shell3");
+
+
+// shell 1
+
+shell1.addEventListener("click", function() {
+
+    if (shell1.classList.contains("jumping")) {
+
+        // stop sound
+        sound1.pause();
+        sound1.currentTime = 0;
+
+        // stop jumping
+        shell1.classList.remove("jumping");
+
+    } else {
+
+        // play sound
+        sound1.currentTime = 0;
+        sound1.play();
+
+        // Start jumping
+        shell1.classList.add("jumping");
+
+    }
+
+});
+
+
+// shell 2
+
+shell2.addEventListener("click", function() {
+
+    if (shell2.classList.contains("jumping")) {
+
+        // stop sound
+        sound2.pause();
+        sound2.currentTime = 0;
+
+        // stop jumping
+        shell2.classList.remove("jumping");
+
+    } else {
+
+        // play sound
+        sound2.currentTime = 0;
+        sound2.play();
+
+        // start jumping
+        shell2.classList.add("jumping");
+
+    }
+
+});
+
+
+// shell 3
+
+shell3.addEventListener("click", function() {
+
+    if (shell3.classList.contains("jumping")) {
+
+        // stop sound
+        sound3.pause();
+        sound3.currentTime = 0;
+
+        // stop jumping
+        shell3.classList.remove("jumping");
+
+    } else {
+
+        // play sound
+        sound3.currentTime = 0;
+        sound3.play();
+
+        // start jumping
+        shell3.classList.add("jumping");
+
+    }
+
+});
+
+
+    </script>
+
+
+</body>
+
+</html>
